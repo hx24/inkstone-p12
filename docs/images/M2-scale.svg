@@ -8,13 +8,13 @@
 </g>
 <!-- 7 user units/mm. Horizontal baseline y=571. Clip side seen from -Z. -->
 <g transform="translate(238 571) scale(7)">
-<rect x="-13.3" y="-54" width="26.6" height="54" rx="3.1" fill="#254959"/>
-<circle cx="-11.34" cy="-48.9" r="1.55" fill="#102531"/><path d="M-12.1 -48.9h1.52m-.76 -.76v1.52" stroke="#7a969f" stroke-width=".24"/>
-<rect x="-2.8" y="-56.75" width="5.6" height="31.75" rx=".6" fill="#10877c"/>
+<rect x="-13.3" y="-50" width="26.6" height="50" rx="3.1" fill="#254959"/>
+<circle cx="-11.34" cy="-44.9" r="1.55" fill="#102531"/><path d="M-12.1 -44.9h1.52m-.76 -.76v1.52" stroke="#7a969f" stroke-width=".24"/>
+<rect x="-2.8" y="-52.75" width="5.6" height="31.75" rx=".6" fill="#10877c"/>
 </g>
-<g transform="translate(421 193) scale(7)">
-<rect width="9.8" height="54" rx=".55" fill="#254959"/>
-<path d="M4.6 0v54" stroke="#0d2f3e" stroke-width=".16"/>
+<g transform="translate(421 221) scale(7)">
+<rect width="9.8" height="50" rx=".55" fill="#254959"/>
+<path d="M4.6 0v50" stroke="#0d2f3e" stroke-width=".16"/>
 <path d="M2.4 0v-.35A2.4 2.4 0 0 0-2.4 -.35L-2.45 4 -1.4 26 -2.25 29 -.85 29 0 26 -1.05 4 -1.05 -.35A1.05 1.05 0 0 1 1.05 -.35V0Z" fill="#10877c"/>
 </g>
 <g transform="translate(802 571) scale(7)">
@@ -26,8 +26,8 @@
 <rect x="1008.55" y="256" width="74.9" height="315" rx="23" fill="#8396a4"/>
 <path d="M105 571h420m109 0h490" stroke="#89a3af"/>
 <g font-size="23" fill="#18384c" text-anchor="middle" font-weight="600">
-<text x="238" y="607">54 × 26.6</text><text x="445" y="607">9.8</text><text x="802" y="607">45 × 38</text><text x="1046" y="607">10.7</text>
+<text x="238" y="607">50 × 26.6</text><text x="445" y="607">9.8</text><text x="802" y="607">45 × 38</text><text x="1046" y="607">10.7</text>
 </g>
-<text x="323" y="640" font-size="19" fill="#08766b" text-anchor="middle">含 Arm14 背夹  56.75 × 26.6 × 12.25</text>
+<text x="323" y="640" font-size="19" fill="#08766b" text-anchor="middle">含 Arm14 背夹  52.75 × 26.6 × 12.25</text>
 <g font-size="18" fill="#365565"><text x="56" y="706">表壳不含表带，轮廓简化。背夹按静止状态绘制，不含衣料。</text><path d="M909 704h140m-140 -7v14m70 -14v14m70 -14v14" stroke="#16394c" stroke-width="3"/><text x="1065" y="710">20 mm</text></g>
 </svg>

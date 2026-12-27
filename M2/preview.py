@@ -8,7 +8,7 @@ d=ImageDraw.Draw(im)
 def title(x,y,t,n=42,c='#13334a'):
  d.text((x,y),t,font=ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc',n),anchor='mm',fill=c)
 title(1200,85,'Inkstone P12 Mini   /   M2     ·     702025     330 mAh',70)
-title(1200,186,'54 × 26.6 × 9.8 mm     |     机身不含背夹     |     试装版',42,'#137568')
+title(1200,186,'50 × 26.6 × 9.8 mm     |     无开关紧凑版     |     机身不含背夹',42,'#137568')
 for x,name,v,t in [(430,'Back',1,'背夹壳内侧'),(1200,'Body',-1,'贴身壳内侧（左右翻转）'),(1970,'Back',-1,'背夹 · 1.4 mm')]:
  data=list(struct.iter_unpack('<12fH',open(name+'.stl','rb').read()[84:]))
  if x==1970:data+=list(struct.iter_unpack("<12fH",open("Arm14.stl","rb").read()[84:]))
