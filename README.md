@@ -1,6 +1,6 @@
 # Inkstone P12 Mini M2
 
-**[▶ 在线预览 3D 模型](https://hx24.github.io/inkstone-p12/M2/P12-Mini-M2.html)**　·　[备用预览（GitHack）](https://raw.githack.com/hx24/inkstone-p12/main/M2/P12-Mini-M2.html)　·　[下载离线 HTML](https://github.com/hx24/inkstone-p12/raw/refs/heads/main/M2/P12-Mini-M2.html)
+**[▶ 在线预览 3D 模型](https://hx24.github.io/inkstone-p12/M2/P12-Mini-M2.html)**　·　[下载离线 HTML](https://github.com/hx24/inkstone-p12/raw/refs/heads/main/M2/P12-Mini-M2.html)
 
 拖动旋转，滚轮或双指缩放。切换三种背夹，或打开「爆炸图」拖动滑杆查看内部结构。
 
