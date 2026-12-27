@@ -4,6 +4,8 @@
 
 **当前进度**　外壳和三款背夹已完成 CAD 检查，等待实物试装。固件以 Friend v1.0.4 为基线，设备端语音检测尚在设计中。
 
+**[下载 Three.js 交互式 3D 模型](https://github.com/hx24/inkstone-p12/raw/refs/heads/main/M2/P12-Mini-M2.html)**　下载后用支持 WebGL 的浏览器离线打开。可旋转、缩放、切换三款背夹，拖动滑杆查看爆炸图。
+
 [下载打印包](M2/P12-Mini-M2.zip) · [装配 STEP](M2/Assembly.zip) · [下单与装配](M2/README.md) · [刷机与验收](docs/Guide-P12.md) · [固件与 VAD 开发计划](docs/Firmware-VAD.md)
 
 ## 拿在手上和夹在衣服上
