@@ -1,3 +1,5 @@
+> 当前开发版为 [Mini M2](M2/README.md)，建模入口为 [M2/build.py](M2/build.py)。下文是 B1 的历史记录，535 背夹和 602530 电池等限制仅适用于 B1。
+
 # Inkstone P12 B1 — AI Agent & Engineering Handoff Guide
 
 > 本文档专门用于**无缝交接给其他 AI 智能体或结构工程师**，避免重新踩坑或推翻已验证的架构决策。

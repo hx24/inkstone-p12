@@ -1,0 +1,72 @@
+Board solids 84
+Back 3576.3805219703954 1
+Back vs PCB 0 mm3
+Back vs pack 0 mm3
+Back vs switch 0 mm3
+Body 3156.6135184772434 1
+Body vs PCB 0 mm3
+Body vs pack 0 mm3
+Body vs switch 0 mm3
+Arm12 288.70474022381956 1
+Arm12 vs back 0 mm3
+Arm12 vs lid 0 mm3
+Arm12 vs board 0 mm3
+Arm14 319.12700570633285 1
+Arm14 vs back 0 mm3
+Arm14 vs lid 0 mm3
+Arm14 vs board 0 mm3
+Arm16 349.54927118884297 1
+Arm16 vs back 0 mm3
+Arm16 vs lid 0 mm3
+Arm16 vs board 0 mm3
+screw vs PCB 0 mm3
+screw vs back 0 mm3
+pack drop 0 mm3
+shells 0 mm3
+foot sweep 0 mm3
+board 4/1.17/2.6 0 mm3
+back 4/1.17/2.6 0 mm3
+switch 4/1.17/2.6 0 mm3
+arm 4/1.17/2.6 0 mm3
+pack 4/1.17/2.6 0 mm3
+board 4/1.17/1 0 mm3
+back 4/1.17/1 0 mm3
+switch 4/1.17/1 0 mm3
+arm 4/1.17/1 0 mm3
+pack 4/1.17/1 0 mm3
+board 4/1.17/0 0 mm3
+back 4/1.17/0 0 mm3
+switch 4/1.17/0 0 mm3
+arm 4/1.17/0 0 mm3
+pack 4/1.17/0 0 mm3
+board 4/0.6/0 0 mm3
+back 4/0.6/0 0 mm3
+switch 4/0.6/0 0 mm3
+arm 4/0.6/0 0 mm3
+pack 4/0.6/0 0 mm3
+board 4/0/0 0 mm3
+back 4/0/0 0 mm3
+switch 4/0/0 0 mm3
+arm 4/0/0 0 mm3
+pack 4/0/0 0 mm3
+board 3/0/0 0 mm3
+back 3/0/0 0 mm3
+switch 3/0/0 0 mm3
+arm 3/0/0 0 mm3
+pack 3/0/0 0 mm3
+board 2/0/0 0 mm3
+back 2/0/0 0 mm3
+switch 2/0/0 0 mm3
+arm 2/0/0 0 mm3
+pack 2/0/0 0 mm3
+board 1/0/0 0 mm3
+back 1/0/0 0 mm3
+switch 1/0/0 0 mm3
+arm 1/0/0 0 mm3
+pack 1/0/0 0 mm3
+board 0.5/0/0 0 mm3
+back 0.5/0/0 0 mm3
+switch 0.5/0/0 0 mm3
+arm 0.5/0/0 0 mm3
+pack 0.5/0/0 0 mm3
+PASS

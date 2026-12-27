@@ -1,3 +1,15 @@
+# Inkstone P12 · Mini M2
+
+**当前设计为 [Mini M2 试装版](M2/README.md)**。采用 XIAO nRF52840 Sense 和 702025 带保护板电池（330 mAh），机身 54 × 26.6 × 9.8 mm。双插舌与一颗 M1.6 螺丝合盖，T 形尼龙背夹可更换。未验证实际夹持力、线束、装配公差和续航。
+
+[打印包](M2/P12-Mini-M2.zip) · [装配参考 STEP](M2/Assembly.zip) · [下单与装配指南](M2/README.md) · [CAD 源码](M2/build.py) · [几何检查](M2/audit.txt)
+
+![M2 打印件与背夹](M2/Preview.png)
+
+> M2 文件都在 `M2/` 目录。旧版 `print_files/`、`cad/` 及以下说明只适用于 B1，勿混用。M2 未修改 Omi 固件。
+
+---
+
 # Inkstone P12 B1 (Rev.A) — 全隐藏深背夹 AI 随身录音仪 DIY 方案
 
 一套基于 **Seeed Studio XIAO nRF52840 Sense** 与 **Omi DevKit 1 官方现成 UF2 固件** 的超薄全隐藏式 AI 语音记录仪开源硬件外壳方案（零固件代码开发、仅 4 个焊点、嘉立创工业级 3D 打印）。
