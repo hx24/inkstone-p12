@@ -1,19 +1,29 @@
-# Mini M2 · Omi 固件与设备端 VAD 开发计划
+# Mini M3 · Omi 固件与设备端 VAD 开发计划
 
 **状态：方案设计，未实现、未上板。** 硬件为标准 XIAO nRF52840 Sense、板载 PDM 麦克风、702025 330 mAh 电池。先保持 Omi 手机客户端可用，再验证静音时能否减少编码、发送和整机耗电。首要质量指标是对话开头和低声语句是否完整。
 
-[上电与回退](Guide-P12.md) · [记录测试结果](Test-log.md) · [结构与装配](../M2/README.md)
+[上电与回退](Guide-P12.md) · [记录测试结果](Test-log.md) · [结构与装配](../M3/README.md)
 
 ## 1. 从哪个版本开始
 
-以 [BasedHardware/omi 的 Friend_v1.0.4 标签](https://github.com/BasedHardware/omi/tree/Friend_v1.0.4/firmware/firmware_v1.0)为起点。建议在独立的 Omi fork 建开发分支，记录标签解析出的完整提交、SDK 和工具链版本、目标板、构建配置、链接映射及 UF2 校验值。先复现不改代码的构建，和官方 UF2 对照。当前仓库保存结构件和开发依据，尚未包含自定义 UF2。
+开发固定在 [Omi devkit 源码 930aff2](https://github.com/BasedHardware/omi/tree/930aff2b1210f4a0b9be2076c9865ae1caf4d3a7/firmware/devkit)。先按上游 README 使用 nRF Connect SDK 2.7.0 和 `build_xiao_ble_sense_devkitv1` 构建无 SD 卡版本。归档构建日志、生成的 .config、UF2 和 SHA-256。更新上游时另开分支，先跑相同测试。
 
-| 上游入口 | 已核对的行为 | 开发落点 |
-|---|---|---|
-| [config.h](https://github.com/BasedHardware/omi/blob/Friend_v1.0.4/firmware/firmware_v1.0/src/config.h) | PDM 块 1600 个采样点，PCM 环形缓冲 16000 点，Opus 帧 160 点，目标 32000 bit/s、VBR，网络队列配置 32 帧 | 检测窗口与编码帧分开定义 |
-| [mic.c](https://github.com/BasedHardware/omi/blob/Friend_v1.0.4/firmware/firmware_v1.0/src/mic.c) 和 [main.c](https://github.com/BasedHardware/omi/blob/Friend_v1.0.4/firmware/firmware_v1.0/src/main.c) | PDM 双缓冲，mic_handler 把 PCM 送到 codec_receive_pcm | 保持采集回调短小，不在回调执行分类、等待 BLE 或写闪存 |
-| [codec.c](https://github.com/BasedHardware/omi/blob/Friend_v1.0.4/firmware/firmware_v1.0/src/codec.c) | codec_entry 从环形缓冲读帧，执行 execute_codec，再调用回调。单声道 16 kHz，OPUS_SET_DTX(0) | 在读帧后、执行编码前增加门控。检查输出有效再通知 |
-| [transport.c](https://github.com/BasedHardware/omi/blob/Friend_v1.0.4/firmware/firmware_v1.0/src/transport.c) | broadcast_audio_packets 在队列满时睡眠重试 | 加入队列水位、等待和丢帧统计。预录回放不可无限阻塞 |
+`prj_xiao_ble_sense_devkitv1.conf` 中 1.0.5 是 BLE 固件版本字符串，不保证有同名发布包。Friend_v1.0.4 的 XIAO UF2 只作对照和回退。检查 Kconfig 中默认关闭的 OMI_ENABLE_BATTERY 和 main.c 的条件编译，实测后再承诺 App 电量显示。
+
+| 模块 | 修改边界 |
+|---|---|
+| config.h、mic.c、main.c | 保持 16 kHz 单声道和 1600 点采集块，避免在 PDM 回调中运行检测 |
+| codec.c | 在编码前判断是否放行，保留 160 点帧、Opus 32 kbps VBR 和原有 DTX 设置 |
+| transport.c | 保留分包和序号。上游已有有限重试（max_retries=3），记录失败与队列水位，禁止无限等待 |
+
+### 手机控制与无开关启动策略
+
+以下都需要开发和联调。第一阶段用独立的 BLE 调试客户端验证，再接入 Omi App。新增受授权的控制特征，写入命令后回读实际状态，保留原音频服务。通过真实手机检查旧客户端兼容性。
+
+- 上电或复位后先广播，已授权客户端订阅后才采集。断连后停止 PDM、清缓存并回到等待态。没有离线补录。低功耗等待需要实测重连延迟与静态电流。
+- 用户暂停时先阻止发送，再停 PDM 和编码，清空预录、PCM 和待发队列，完成后回复暂停成功。持久化明确暂停，重连、重启和插电均不得自动解除。恢复命令开启新会话。
+- 状态灯默认开启。手机单独配置板载 RGB 灯并保存设置，熄灯不暂停录音。顶部窗口只提供光路，充电指示与引导程序灯效独立验证。App 始终显示采集状态。
+- 充电不改变暂停状态。软件待机仍耗电，复位也不能断开电池。未验证电量采样前不依赖百分比做关机决策。
 
 按 16 kHz 计算，采集块约 100 ms，一帧 Opus 为 10 ms。20 ms 检测窗应取两帧 PCM，输出仍分成两帧编码，不能直接改成 320 点发给现有 App。测端到端延迟时计入采集分块和线程调度。直接打开 Opus DTX 不能保证停止编码或 BLE 通知，特别要实测当前 CELT 低延迟配置。
 

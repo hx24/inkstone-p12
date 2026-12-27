@@ -1,0 +1,63 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Inkstone · P12 Mini M3</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f7;color:#19272f;font:14px system-ui,"PingFang SC","Microsoft YaHei",sans-serif}header,nav,.row,.line{display:flex;align-items:center;justify-content:space-between}header{height:68px;padding:0 4vw;background:white;border-bottom:1px solid #dce2e6}b{letter-spacing:2px}header span,.tag{font:12px monospace;letter-spacing:1px;color:#596c77}header i{display:inline-block;width:13px;height:16px;border:4px solid #087c73;border-radius:5px;vertical-align:-2px;margin-right:10px}main{display:grid;grid-template-columns:1fr 330px;max-width:1650px;margin:auto;min-height:calc(100dvh - 68px)}section{position:relative;min-height:590px;background:radial-gradient(ellipse at 49% 39%,#fafbfb,#e0e7ea);overflow:hidden}#view{position:absolute;inset:0}canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}nav,#bottom{position:absolute;left:5%;right:5%;pointer-events:none}nav{top:26px}#bottom{bottom:24px;text-align:center;color:#647884;font-size:12px}.group,button,input{pointer-events:auto}button{border:0;font:inherit;background:transparent;color:inherit;cursor:pointer;border-radius:9px;padding:9px 15px}button:hover{background:#d9e8e7}.group{display:flex;gap:3px;padding:4px;background:#ffffffcf;border-radius:13px;border:1px solid #d9e1e4}button.active{background:#18323b;color:white}aside{padding:36px 27px;background:white}h1{font-size:31px;margin:4px 0 20px;letter-spacing:-1px}h1 em{color:#078477;font-style:normal}h3{font-size:14px;margin:0 0 13px}hr{border:0;border-top:1px solid #e7eaec;margin:23px 0}.line{margin:9px 0;color:#647480;font-size:13px}.line strong{font-weight:560;color:#24353f}aside .group{background:#f1f4f5;border:0}aside button{flex:1;padding:9px 5px;font-size:13px}aside .active{background:#09786e}p{font-size:13px;color:#667984;line-height:1.75;margin:10px 0 0}input{accent-color:#078477;width:100%;margin:8px 0 0}#pct{color:#078477;font:14px monospace}.tools{display:flex;justify-content:center;gap:6px;margin-bottom:11px}.tools button{background:white;border:1px solid #d4dfe2;font-size:14px;color:#263947;padding:8px 14px}.tools .active{background:#087c73;color:white}#part{color:#067c71;font-size:17px;font-weight:650}#note{max-width:250px}#err{position:absolute;top:44%;width:100%;text-align:center}
+@media(max-width:850px){main{grid-template-columns:1fr}section{height:65dvh;min-height:440px}header{height:50px}header span{font-size:10px}nav{top:12px;left:3%;right:3%;justify-content:center}nav>.tag{display:none}nav button{font-size:13px;padding:8px 12px}#bottom{bottom:10px}aside{padding:20px 6vw}hr{margin:16px 0}h1{font-size:24px;margin:2px 0 9px}#note{max-width:none}.tools button{padding:7px 11px}}
+@media(max-width:520px){nav button{padding:8px 7px;font-size:12px}}
+</style>
+<header><b><i></i>INKSTONE</b><span>P12 MINI &nbsp; / &nbsp; M3 &nbsp;·&nbsp; 3D</span></header>
+<main><section><div id="view"><div id="err">正在加载模型…</div></div>
+<nav><div class="group" id="modes"><button class="active">背夹面</button><button>贴身面</button><button>内部</button><button>爆炸图</button><button>走线</button></div><span class="tag">01 / 05</span></nav>
+<div id="bottom"><div class="tools"><button id="less" aria-label="缩小">−</button><button id="more" aria-label="放大">＋</button><button id="reset">重置视角</button><button id="spin">自动旋转</button></div>拖动旋转 · 滚轮或双指缩放 · 点选零件</div></section>
+<aside><span class="tag">HARDWARE &nbsp; / &nbsp; 结构预览</span><h1>P12 Mini <em>M3</em></h1>
+<div class="line">机身 <strong>50 × 26.6 × 9.8 mm</strong></div><div class="line">含背夹 <strong id="dim"></strong></div><div class="line">电池 <strong>702025 · 330 mAh</strong></div><hr>
+<h3>背夹厚度 · mm</h3><div class="group" id="arms"><button>1.2</button><button class="active">1.4</button><button>1.6</button></div><p id="armtext"></p>
+<hr><div class="row"><strong>拆解程度</strong><span id="pct">0%</span></div><input type="range" aria-label="拆解程度" id="amount" min="0" max="100" value="0">
+<hr><div id="part"></div><p id="note"></p><hr><p>外壳与背夹来自 M3 打印模型。主板由 XIAO STEP 转换。电池、引线和螺丝为尺寸示意，接线极性以板上标记为准。拆解方向仅供观察。</p>
+</aside></main>
+<script>/*THREE*/</script>
+<script>
+const data=/*MODEL*/,T=THREE,$=id=>document.getElementById(id),view=$('view');
+let renderer;
+try{renderer=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true})}catch(e){$('err').textContent='无法启动 WebGL，请在启用硬件加速的浏览器打开。';throw e}
+view.replaceChildren(renderer.domElement);renderer.setPixelRatio(Math.min(2,devicePixelRatio));renderer.outputEncoding=T.sRGBEncoding;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+const scene=new T.Scene(),cam=new T.OrthographicCamera(-50,50,50,-50,.1,500),root=new T.Group();scene.add(root);root.position.set(0,24,-4.3);
+const info=[['T 形尼龙背夹','从顶边滑入背壳，由贴身壳上的两根限位柱锁住。夹臂宽 5.6 mm。'],['背夹壳','上端容纳主板，下端是电池仓，中间隔墙预留开放式过线槽。底部两侧的插槽与贴身壳配合。'],['贴身壳','顶部声道对准主板麦克风。顶部另一侧为状态灯窗。贴身面的 Ø1.3 mm 小孔通向 K1 复位键。'],['XIAO nRF52840 Sense','主板由 84 个实体转换，带 USB-C 接口、PDM 麦克风、蓝牙天线和板载 Reset 键。'],['702025 电池','标称 7 × 20 × 25 mm，两焊点直连主板 BAT+/BAT−。显示含保护板的假定包络，实际尺寸需测量。'],['锁紧螺丝','M1.6 × 6 mm，配合底部双插舌与左侧限位舌固定两片外壳。'],['两焊点直连','青色为两根电池线的占位示意，线径按 0.84 mm 校核。走线和极性请按电池实物及主板标记确认。']];
+const groups=info.map((v,i)=>{let g=new T.Group();root.add(g);g.userData.id=i;return g});
+function mat(c,m=0,r=.56){return new T.MeshStandardMaterial({color:c,metalness:m,roughness:r,flatShading:true})}
+let ny=mat(0x171e26),clip=mat(0x10151b),steel=mat(0xc0c9d0,.37,.32),gold=mat(0xe8b549,.28),dark=mat(0x202326),pcb=mat(0x126c59);
+function mesh(i,g,m){let o=new T.Mesh(g,m);groups[i].add(o);o.castShadow=o.receiveShadow=true;return o}
+function load(key,i,m){let raw=Uint8Array.from(atob(data[key]),c=>c.charCodeAt(0)),n=new Uint16Array(raw.buffer)[0],geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(Float32Array.from(new Int16Array(raw.buffer,2,n*3),v=>v/500),3));geo.setIndex(new T.BufferAttribute(new Uint16Array(raw.buffer,2+n*6),1));geo.computeVertexNormals();return mesh(i,geo,m)}
+const arms=['Arm12','Arm14','Arm16'].map(n=>load(n,0,clip));load('Back',1,ny);load('Body',2,ny);
+for(let i=0;i<84;i++)load(i,3,i===60?pcb:[10,22,77,25].includes(i)?dark:[18,24,76].includes(i)?steel:i<24||i>=61?gold:dark);
+load('Battery',4,mat(0x8297a6,.28,.45));
+load('Screw',5,mat(0x303439,.45));
+for(let wire of ['LeadA','LeadB'])load(wire,6,mat(0x00a69a));
+scene.add(new T.HemisphereLight(0xffffff,0xb6cee3,.52));
+function light(x,y,z,k){let a=new T.DirectionalLight(0xffffff,k);a.position.set(x,y,z);scene.add(a);return a}
+let key=light(-58,84,-80,1.15);key.castShadow=true;Object.assign(key.shadow.camera,{left:-76,right:76,top:76,bottom:-76,near:1,far:260});key.shadow.mapSize.set(2048,2048);key.shadow.normalBias=.045;key.shadow.bias=-.00009;light(45,64,52,1.18);light(95,-10,-24,.48);
+let mode=0,yaw=-2.52,pitch=.34,zoom=1,t=0,target=0,auto=false,dirty=true,ar=1,ratio=1;
+function describe(i){$('part').textContent=info[i][0];$('note').textContent=info[i][1]}
+function choose(id,k){[...$(id).children].forEach((b,i)=>b.classList.toggle('active',i===k))}
+function arm(k){if(mode===4)set(0);ar=k;choose('arms',k);arms.forEach((a,i)=>a.visible=i===k);$('dim').textContent='52.75 × 26.6 × '+['12.2','12.25','12.45'][k]+' mm';$('armtext').textContent=['Arm12 · 薄款','Arm14 · 标准款','Arm16 · 加厚款'][k]+'，夹持力待实测。';describe(0);dirty=true}
+function spin(on){auto=on;$('spin').classList.toggle('active',auto);$('spin').textContent=auto?'暂停旋转':'自动旋转'}
+function set(k,value){mode=k;spin(false);choose('modes',k);document.querySelector('nav span').textContent='0'+(k+1)+' / 05';yaw=[-2.52,.56,-.33,-1.03,-3.05][k];pitch=k===3?.24:.31;zoom=1;target=value??(k===3?1:0);$('amount').value=100*target;$('pct').textContent=Math.round(100*target)+'%';describe([0,2,3,1,6][k]);dirty=true}
+for(let [id,fn] of [['arms',arm],['modes',set]])[...$(id).children].forEach((b,i)=>b.onclick=()=>fn(i));
+$('amount').oninput=e=>{let v=e.target.value/100;if(mode!==3)set(3,v);target=v;$('pct').textContent=Math.round(100*v)+'%';dirty=true};
+$('reset').onclick=()=>set(mode);$('spin').onclick=()=>spin(!auto);
+function scale(s){zoom=Math.max(.48,Math.min(6,zoom*s));dirty=true}
+$('less').onclick=()=>scale(.8);$('more').onclick=()=>scale(1.25);
+let el=renderer.domElement,pts=new Map(),start;
+el.onwheel=e=>{e.preventDefault();scale(Math.exp(-e.deltaY*.0013))};
+el.onpointerdown=e=>{spin(false);el.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);start=pts.size===1?[e.clientX,e.clientY]:null};
+function dist(){let [a,b]=pts.values();return Math.hypot(a[0]-b[0],a[1]-b[1])||1}
+el.onpointermove=e=>{let p=pts.get(e.pointerId);if(!p)return;let dx=e.clientX-p[0],dy=e.clientY-p[1],d=pts.size===2?dist():0;pts.set(e.pointerId,[e.clientX,e.clientY]);if(d)scale(dist()/d);else{yaw-=dx*.01;pitch=Math.max(-1.55,Math.min(1.55,pitch+dy*.009))}dirty=true};
+el.onpointerup=e=>{pts.delete(e.pointerId);if(!start||Math.hypot(e.clientX-start[0],e.clientY-start[1])>5)return;let b=el.getBoundingClientRect(),ray=new T.Raycaster();ray.setFromCamera({x:2*(e.clientX-b.left)/b.width-1,y:1-2*(e.clientY-b.top)/b.height},cam);let hit=ray.intersectObjects(groups.filter(g=>g.visible).flatMap(g=>g.children.filter(o=>o.visible)),false)[0];if(hit)describe(hit.object.parent.userData.id)};
+el.onpointercancel=e=>pts.delete(e.pointerId);
+new ResizeObserver(()=>{ratio=view.clientWidth/view.clientHeight;renderer.setSize(view.clientWidth,view.clientHeight);dirty=true}).observe(view);
+arm(1);set(0);let last=0;
+function draw(ms){requestAnimationFrame(draw);if(auto){yaw+=Math.min(50,ms-last)*.00045;dirty=true}last=ms;if(!dirty)return;
+t+=(target-t)*.19;if(Math.abs(t-target)<.002)t=target;dirty=t!==target;
+groups.forEach((g,i)=>{g.visible=mode===4?[3,4,6].includes(i):mode!==2||![2,5].includes(i);g.position.z=t*[-42,-20,31,2,2,-41,2][i]});root.position.z=-4.3+5*t;
+let h=Math.max(41+9*t,(26+34*t)/ratio)/zoom;Object.assign(cam,{top:h,bottom:-h,left:-h*ratio,right:h*ratio});cam.updateProjectionMatrix();cam.position.set(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch)).multiplyScalar(175);cam.lookAt(0,0,0);renderer.render(scene,cam)}
+requestAnimationFrame(draw)
+</script></html>
