@@ -10,7 +10,11 @@
 
 [下载打印包](M3/P12-Mini-M3.zip) · [装配 STEP](M3/Assembly.zip) · [下单与装配](M3/README.md) · [刷机与验收](docs/Guide-P12.md) · [固件与 VAD 开发计划](docs/Firmware-VAD.md)
 
-[软件设计与验收计划](docs/Speaker-ID.md)涵盖手机录音留存、本人声纹登记、说话人命名和跨录音识别。以上功能尚未实现。
+## 软件规划 · 待开发
+
+手机自动留存录音并分批同步。计划在现有 Lightsail 上用 SenseVoiceSmall INT8 转写，结合说话人分段和 CAM++ 标注发言。Gemini 只接收授权的文字，用于摘要和待办。1 GB 主机的处理能力、识别效果和使用成本尚待实测。
+
+[完整流程与录音留存](docs/Software.md) · [声纹登记与人物管理](docs/Speaker-ID.md) · [资源选择与成本估算](docs/Resources.md) · [开发顺序与实测表](docs/Software-Tests.md)
 
 ## 打样定版
 
